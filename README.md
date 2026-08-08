@@ -1,19 +1,27 @@
-# ecommerce-starter
+# Ecommerce Starter
 
-这是一个多语言电商 Starter 项目（Next.js 前端 + NestJS 后端 + MySQL + Redis），由 Copilot 自动生成的初始提交。
+这是一个 Next.js + Prisma + MySQL 的电商平台骨架，包含：
+- 多语言支持（zh, en）
+- NextAuth 身份集成（示例配置）
+- Stripe 支付示例（Checkout Session）
 
-分支: starter/i18n-ecommerce
+快速开始：
 
-说明：
-- 若要继续，请查看分支 starter/i18n-ecommerce 中的完整代码。
-- 在推送完整文件前，本仓库创建了此 README 以完成初始提交。
+1. 复制环境变量：
+   cp .env.example .env
+   并编辑 .env 中的值（DATABASE_URL, NEXTAUTH_SECRET, STRIPE_SECRET_KEY 等）。
 
-运行（示例）:
-1. 克隆仓库并切换到分支：
-   git clone git@github.com:hongsx/ecommerce-starter.git
-   git checkout starter/i18n-ecommerce
+2. 本地启动 MySQL（可用 docker-compose）：
+   docker-compose up -d
 
-2. 使用 Docker Compose 启动（需 Docker & Docker Compose）：
-   docker-compose up --build
+3. 安装依赖并生成 Prisma 客户端：
+   npm install
+   npx prisma generate
 
-3. 前端访问 http://localhost:3000，后端访问 http://localhost:3001
+4. 运行迁移（开发）：
+   npx prisma migrate dev --name init
+
+5. 启动开发服务器：
+   npm run dev
+
+更多说明参见仓库文件。
