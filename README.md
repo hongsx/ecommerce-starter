@@ -1,19 +1,27 @@
-# ecommerce-starter
+# ecommerce-starter — i18n starter
 
-这是一个多语言电商 Starter 项目（Next.js 前端 + NestJS 后端 + MySQL + Redis），由 Copilot 自动生成的初始提交。
+已在分支 `feat/i18n-starter` 添加基础国际化样板文件：
 
-分支: starter/i18n-ecommerce
+包含的文件：
+- next.config.js — Next.js i18n 配置
+- middleware.ts — Edge middleware：基于 Accept-Language 与 cookie 自动重定向到子路径 locale
+- locales/en/common.json, locales/zh-CN/common.json — 示例翻译文件
+- pages/api/products/[slug].ts — 示例产品 API（返回本地化字段，含示例数据点）
+- lib/format.ts — 价格格式化工具，使用 Intl
+- schema/products.sql — PostgreSQL products 表样例（JSONB 存储翻译字段）
 
-说明：
-- 若要继续，请查看分支 starter/i18n-ecommerce 中的完整代码。
-- 在推送完整文件前，本仓库创建了此 README 以完成初始提交。
+如何使用（本地运行）：
+1. 在仓库根目录安装依赖：
+   npm install next react react-dom
+2. 启动开发服务器：
+   npm run dev
 
-运行（示例）:
-1. 克隆仓库并切换到分支：
-   git clone git@github.com:hongsx/ecommerce-starter.git
-   git checkout starter/i18n-ecommerce
+后续建议：
+- 选择 i18n 库（next-i18next 或 next-intl）并在 pages/_app 或 app/layout 中集成
+- 替换 API 中的占位 DB 函数为真实 DB 查询（Prisma/TypeORM/pg）
+- 配置 CI 自动翻译或连接 TMS（Lokalise/ Phrase）
+- 创建 Pull Request 将 `feat/i18n-starter` 分支合并到默认分支
 
-2. 使用 Docker Compose 启动（需 Docker & Docker Compose）：
-   docker-compose up --build
-
-3. 前端访问 http://localhost:3000，后端访问 http://localhost:3001
+如果你希望，我可以：
+- 为你创建一个 Pull Request（描述包含如何运行与合并步骤）；
+- 或者再添加更多示例页面（商品页、语言切换组件、hreflang 生成）
